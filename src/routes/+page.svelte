@@ -1,10 +1,11 @@
 <script lang="ts">
+	import { onMount } from 'svelte';
 	import Nav from '$lib/components/landing/NewspaperNav.svelte';
 	import Hero from '$lib/components/landing/NewspaperHero.svelte';
-	import About from '$lib/components/landing/NewspaperAbout.svelte';
-	import Experience from '$lib/components/landing/NewspaperExperience.svelte';
-	import Projects from '$lib/components/landing/NewspaperProjects.svelte';
 	import Stack from '$lib/components/landing/NewspaperStack.svelte';
+	import Projects from '$lib/components/landing/NewspaperProjects.svelte';
+	import Experience from '$lib/components/landing/NewspaperExperience.svelte';
+	import About from '$lib/components/landing/NewspaperAbout.svelte';
 	import Contact from '$lib/components/landing/NewspaperContact.svelte';
 	import Footer from '$lib/components/landing/NewspaperFooter.svelte';
 
@@ -14,6 +15,37 @@
 	const websiteId = `${meta.url}#website`;
 	const profilePageId = `${meta.url}#profile`;
 	const primaryImageId = `${meta.url}#primaryimage`;
+
+	onMount(() => {
+		if (
+			window.matchMedia('(prefers-reduced-motion: reduce)').matches ||
+			window.CSS?.supports?.('(animation-timeline: view()) and (animation-range: entry)')
+		) {
+			return;
+		}
+
+		const targets = document.querySelectorAll<HTMLElement>('.scroll-reveal');
+		if (!targets.length) return;
+
+		const observer = new IntersectionObserver(
+			(entries) => {
+				for (const entry of entries) {
+					if (entry.isIntersecting) {
+						entry.target.setAttribute('data-revealed', 'true');
+						observer.unobserve(entry.target);
+					}
+				}
+			},
+			{ threshold: 0.12, rootMargin: '0px 0px -6% 0px' }
+		);
+
+		targets.forEach((el) => {
+			el.setAttribute('data-reveal-ready', 'true');
+			observer.observe(el);
+		});
+
+		return () => observer.disconnect();
+	});
 
 	const personSchema = {
 		'@type': 'Person',
@@ -38,12 +70,13 @@
 			'TypeScript',
 			'Svelte',
 			'SvelteKit',
+			'Flutter',
 			'React Native',
 			'Web Development',
 			'Mobile Development'
 		],
 		description:
-			'Frontend & Mobile Developer specializing in JavaScript, TypeScript, Svelte, and React Native.'
+			'Frontend & Mobile Developer specializing in JavaScript, TypeScript, SvelteKit, Flutter, and React Native.'
 	};
 
 	const profilePageSchema = {
@@ -84,7 +117,13 @@
 	<link rel="alternate" hreflang="x-default" href={meta.url} />
 	<link rel="me" href="https://github.com/Udean777" />
 	<link rel="me" href="https://www.linkedin.com/in/sajudin" />
-	<link rel="preload" as="image" href="/images/sajudin-2.webp" fetchpriority="high" type="image/webp" />
+	<link
+		rel="preload"
+		as="image"
+		href="/images/sajudin-2.webp"
+		fetchpriority="high"
+		type="image/webp"
+	/>
 	<meta property="og:type" content="website" />
 	<meta property="og:url" content={meta.url} />
 	<meta property="og:title" content={meta.title} />
@@ -108,15 +147,16 @@
 	{@html `<script type="application/ld+json">${JSON.stringify(structuredData).replace(/</g, '\\u003c')}</script>`}
 </svelte:head>
 
-<div class="page">
+<div class="workbench-shell">
+	<a href="#hero-heading" class="skip-link visually-hidden">Skip to main content</a>
 	<Nav />
 	<main id="main-content">
 		<Hero />
-		<div class="newspaper-body">
-			<About />
-			<Experience />
-			<Projects />
+		<div class="workbench-body">
 			<Stack />
+			<Projects />
+			<Experience />
+			<About />
 			<Contact />
 		</div>
 	</main>
@@ -124,11 +164,11 @@
 </div>
 
 <style>
-	.page {
+	.workbench-shell {
 		max-width: 1440px;
-		margin: 0 auto;
+		margin-inline: auto;
 		background: var(--color-paper);
-		min-height: 100dvh;
+		min-block-size: 100dvh;
 		color: var(--color-ink);
 		border-inline: var(--rule-thin) solid var(--color-rule);
 	}

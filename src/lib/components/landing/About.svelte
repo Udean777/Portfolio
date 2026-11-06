@@ -77,7 +77,7 @@
 		<div class="about-left">
 			<div class="photo-wrap">
 				<img
-					src="/images/sajudin-1.webp"
+					src="/images/sajudin-2.webp"
 					alt="Sajudin Ma'ruf"
 					class="about-photo"
 					width="400"

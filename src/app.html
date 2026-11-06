@@ -5,9 +5,24 @@
 		<meta name="viewport" content="width=device-width, initial-scale=1" />
 
 		<!-- Theme & Appearance -->
-		<meta name="theme-color" content="#eee8d8" />
+		<meta name="theme-color" content="#F2F4F3" />
 		<meta name="color-scheme" content="light dark" />
-		<meta name="msapplication-TileColor" content="#eee8d8" />
+		<script>
+			try {
+				var savedScheme =
+					localStorage.getItem('color-scheme') || localStorage.getItem('newspaper-theme');
+				var metaScheme = document.querySelector('meta[name="color-scheme"]');
+				if (savedScheme === 'light' || savedScheme === 'dark') {
+					if (metaScheme) metaScheme.content = savedScheme;
+					document.documentElement.setAttribute('data-theme', savedScheme);
+				} else {
+					if (metaScheme) metaScheme.content = 'light dark';
+					var sysDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+					document.documentElement.setAttribute('data-theme', sysDark ? 'dark' : 'light');
+				}
+			} catch (e) {}
+		</script>
+		<meta name="msapplication-TileColor" content="#F2F4F3" />
 		<meta name="referrer" content="strict-origin-when-cross-origin" />
 
 		<!-- Crawling & Indexing -->
@@ -33,12 +48,12 @@
 		<!-- PWA Manifest -->
 		<link rel="manifest" href="/manifest.json" />
 
-		<!-- Font Preconnects (performance) -->
+		<!-- Font Preconnects -->
 		<link rel="preconnect" href="https://fonts.googleapis.com" />
 		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 		<link
 			rel="stylesheet"
-			href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,600;6..72,700&family=Source+Serif+4:opsz,wght@8..60,400;8..60,500;8..60,600&display=swap"
+			href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,600;12..96,700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
 		/>
 
 		<!-- DNS Prefetch for external resources -->
@@ -46,7 +61,6 @@
 		<link rel="dns-prefetch" href="https://api.github.com" />
 		<link rel="dns-prefetch" href="https://avatars.githubusercontent.com" />
 
-		<!-- SvelteKit head injection -->
 		%sveltekit.head%
 	</head>
 	<body data-sveltekit-preload-data="hover">

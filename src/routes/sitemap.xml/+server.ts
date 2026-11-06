@@ -21,9 +21,9 @@ const pageImages = [
 		caption: 'A local-first personal finance app.'
 	},
 	{
-		loc: `${SITE_URL}/images/the-habits.webp`,
-		title: 'The Habits project',
-		caption: 'A simple mobile todo list app.'
+		loc: `${SITE_URL}/images/taraya.webp`,
+		title: 'Taraya project',
+		caption: 'A personal self-reflection and exploration app combining tarot, astrology, numerology, and AI chat.'
 	},
 	{
 		loc: `${SITE_URL}/images/fun-english.webp`,

@@ -52,15 +52,16 @@
 			}
 		},
 		{
-			name: 'The Habits',
-			description: 'A simple and intuitive todo list application to manage daily tasks.',
+			name: 'Taraya',
+			description:
+				'Taraya is a personal self-reflection and exploration app that brings together tarot readings, birth chart astrology, horoscopes, numerology, and interactive AI chat in an approachable experience. Designed for symbolic introspection and entertainment, it lets users explore perspectives on personality, relationships, and life questions through birth data mapping and conversational AI interpretation.',
 			status: 'Live',
 			tags: ['Flutter', 'Dart'],
 			categories: ['Mobile'],
-			image: '/images/the-habits.webp',
+			image: '/images/taraya.webp',
 			link: {
 				label: 'Play Store',
-				url: 'https://play.google.com/store/apps/details?id=com.ssajudin.the_habits'
+				url: 'https://play.google.com/store/apps/details?id=com.selayar.taraya_app&hl=id'
 			}
 		},
 		{
