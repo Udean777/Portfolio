@@ -1,205 +1,107 @@
 <script lang="ts">
 	const experiences = [
 		{
-			company: 'PT Arah Baru Selayar',
-			role: 'Frontend & Mobile Developer',
-			period: 'Jul 2025 to Present',
-			scope: 'SvelteKit · Flutter · Clean Architecture',
-			body: 'Translating UI/UX designs into responsive SvelteKit interfaces for digital invitations, marketing landing pages, and interactive dashboards. Establishing scalable Flutter foundations with Clean Architecture and Riverpod.'
+			company: 'Vivnio',
+			role: 'Fullstack Developer',
+			period: 'Nov 2023 to Nov 2026',
+			scope: 'Full-time · 3 yrs 1 mo · SvelteKit · Responsive Design · Digital Invitations',
+			body: 'Designed and built the website and digital invitations with a responsive layout.'
 		},
 		{
-			company: 'KitaKale ID',
-			role: 'Freelance Mobile Developer',
+			company: 'KitaKale.ID',
+			role: 'Mobile Developer',
 			period: 'Oct 2023 to Aug 2025',
 			scope: 'React Native · Flutter · Native Modules',
-			body: 'Developing and maintaining mobile applications with React Native and Flutter, with attention to navigation, state management, native module integration, and release stability.'
+			body: 'Built and maintained React Native and Flutter apps, handling navigation, state management, native modules, and stable releases.'
 		},
 		{
-			company: 'KitaKale ID',
+			company: 'KitaKale.ID',
+			role: 'Teach Lead',
+			period: 'Sep 2023 to Jun 2024',
+			scope: 'Mentoring · Mobile Development',
+			body: 'Mentored the mobile development team.'
+		},
+		{
+			company: 'KitaKale.ID',
 			role: 'Web Content Writer',
-			period: 'Jan 2023 to Jun 2023',
+			period: 'Jan 2023 to Jun 2024',
 			scope: 'HTML Structure · JavaScript Documentation',
-			body: 'Writing technical and web content with a firm grasp of HTML structure and the ability to explain core JavaScript concepts clearly.'
+			body: 'Wrote technical and web content, explaining HTML structure and core JavaScript concepts clearly.'
 		}
 	];
 </script>
 
-<section
-	class="section experience-section scroll-reveal"
-	id="experience"
-	aria-labelledby="experience-heading"
->
-	<div class="section-head">
-		<p class="section-label">[MODULE 03 / ENGINEERING LEDGER]</p>
-		<h2 id="experience-heading">Work history, in the order it happened.</h2>
-	</div>
+<section class="content-section scroll-reveal" id="experience" aria-labelledby="experience-heading">
+	<h2 id="experience-heading">Experience</h2>
 
-	<div class="ledger-table">
-		{#each experiences as experience, index}
-			<article class="ledger-row scroll-reveal">
-				<div class="ledger-index">
-					<span class="idx-badge">0{index + 1}</span>
-					<span class="ledger-period">{experience.period}</span>
+	<ol class="timeline">
+		{#each experiences as experience}
+			<li>
+				<p class="period">{experience.period}</p>
+
+				<div class="entry">
+					<h3>{experience.role} <span>· {experience.company}</span></h3>
+					<p>{experience.body}</p>
+					<p class="scope">{experience.scope}</p>
 				</div>
-
-				<div class="ledger-role">
-					<h3>{experience.role}</h3>
-					<p class="ledger-company">{experience.company}</p>
-					<span class="ledger-scope">{experience.scope}</span>
-				</div>
-
-				<p class="ledger-body">{experience.body}</p>
-			</article>
+			</li>
 		{/each}
-	</div>
+	</ol>
 </section>
 
 <style>
-	.ledger-table {
-		margin-block-start: var(--space-xl);
-		border: var(--rule-thin) solid var(--color-rule);
-		border-radius: var(--radius-card);
-		background: var(--color-paper-2);
-		overflow: clip;
+	.timeline {
+		margin: 0;
+		padding: 0;
+		list-style: none;
 	}
 
-	.ledger-row {
-		position: relative;
+	.timeline li {
 		display: grid;
-		grid-template-columns: minmax(10.5rem, 0.45fr) minmax(13rem, 0.75fr) minmax(0, 1.2fr);
-		gap: clamp(var(--space-md), 3vw, var(--space-lg));
-		padding: clamp(var(--space-md), 3vw, var(--space-lg));
-		background: var(--color-paper);
-		align-items: start;
-		transition: background-color var(--dur-short) var(--ease-out);
+		grid-template-columns: 9.5rem minmax(0, 1fr);
+		gap: var(--space-sm) var(--space-md);
+		padding-block: var(--space-md);
+		border-block-start: var(--rule-thin) solid var(--color-rule-subtle);
 	}
 
-	.ledger-row:hover,
-	.ledger-row:active {
-		background: var(--color-paper-2);
+	.timeline li:first-child {
+		padding-block-start: 0;
+		border-block-start: 0;
 	}
 
-	.ledger-row:not(:last-child) {
-		border-block-end: var(--rule-thin) solid var(--color-rule);
-	}
-
-	.ledger-index {
-		display: flex;
-		flex-direction: column;
-		gap: var(--space-2xs);
-		font-family: var(--font-mono);
-		min-inline-size: 0;
-	}
-
-	.idx-badge {
-		display: inline-flex;
-		align-items: center;
-		justify-content: center;
-		inline-size: fit-content;
-		padding: 0.15rem 0.5rem;
-		border: var(--rule-thin) solid var(--color-accent);
-		border-radius: var(--radius-control);
-		font-size: var(--text-xs);
-		font-weight: 600;
-		color: var(--color-accent);
-		translate: 0 0;
-		transition:
-			background-color var(--dur-short) var(--ease-out),
-			color var(--dur-short) var(--ease-out),
-			translate var(--dur-short) var(--ease-spring);
-		@media (prefers-reduced-motion: reduce) {
-			translate: none;
-		}
-	}
-
-	.ledger-row:hover .idx-badge,
-	.ledger-row:active .idx-badge {
-		background: var(--color-accent);
-		color: var(--color-accent-ink);
-	}
-
-	@media (hover: hover) and (pointer: fine) {
-		.ledger-row:hover .idx-badge {
-			translate: 2px 0;
-		}
-	}
-
-	.ledger-period {
-		font-size: var(--text-xs);
-		text-transform: uppercase;
-		letter-spacing: 0.04em;
+	.period {
+		padding-block-start: 0.2rem;
 		color: var(--color-ink-3);
-		overflow-wrap: break-word;
-	}
-
-	.ledger-role {
-		display: flex;
-		flex-direction: column;
-		gap: var(--space-3xs);
-		min-inline-size: 0;
-	}
-
-	.ledger-role h3 {
-		font-size: var(--text-lg);
-		font-weight: 700;
-		line-height: 1.2;
-		letter-spacing: -0.02em;
-		translate: 0 0;
-		transition: translate var(--dur-short) var(--ease-spring);
-		@media (prefers-reduced-motion: reduce) {
-			translate: none;
-		}
-	}
-
-	@media (hover: hover) and (pointer: fine) {
-		.ledger-row:hover .ledger-role h3 {
-			translate: 2px 0;
-		}
-	}
-
-	.ledger-company {
-		font-weight: 600;
-		color: var(--color-accent);
-	}
-
-	.ledger-scope {
-		margin-block-start: var(--space-3xs);
 		font-family: var(--font-mono);
 		font-size: var(--text-xs);
-		color: var(--color-ink-3);
-		overflow-wrap: break-word;
 	}
 
-	.ledger-body {
-		max-inline-size: 58ch;
-		color: var(--color-ink-2);
+	.entry h3 {
 		font-size: var(--text-md);
-		line-height: 1.65;
+		font-weight: 700;
+		line-height: 1.3;
 	}
 
-	@media (max-width: 64rem) {
-		.ledger-row {
-			grid-template-columns: minmax(11rem, 0.55fr) minmax(0, 1.45fr);
-		}
-		.ledger-body {
-			grid-column: 2;
-		}
+	.entry h3 span {
+		color: var(--color-ink-3);
+		font-weight: 500;
 	}
 
-	@media (max-width: 44rem) {
-		.ledger-row {
+	.entry p {
+		margin-block-start: var(--space-2xs);
+		color: var(--color-ink-2);
+		font-size: var(--text-sm);
+	}
+
+	.entry .scope {
+		color: var(--color-ink-3);
+		font-size: var(--text-xs);
+	}
+
+	@media (max-width: 40rem) {
+		.timeline li {
 			grid-template-columns: 1fr;
-			gap: var(--space-xs);
-		}
-		.ledger-index {
-			flex-direction: row;
-			align-items: center;
-			justify-content: space-between;
-			flex-wrap: wrap;
-		}
-		.ledger-body {
-			grid-column: 1;
-			margin-block-start: var(--space-3xs);
+			gap: var(--space-2xs);
 		}
 	}
 </style>

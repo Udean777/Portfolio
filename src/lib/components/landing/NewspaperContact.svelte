@@ -1,424 +1,136 @@
-<script lang="ts">
-	let formData = $state({ name: '', email: '', message: '' });
-	let errors = $state({ name: '', email: '', message: '' });
-	let formStatus = $state<'idle' | 'sending' | 'error' | 'success'>('idle');
+<section class="content-section scroll-reveal" id="contact" aria-labelledby="contact-heading">
+	<h2 id="contact-heading">Contact</h2>
 
-	function validate() {
-		const nextErrors = { name: '', email: '', message: '' };
-		if (!formData.name.trim()) {
-			nextErrors.name = 'Enter your name so I know who is reaching out.';
-		}
-		if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(formData.email.trim())) {
-			nextErrors.email = 'Enter a valid email address (for example, email@example.com).';
-		}
-		if (formData.message.trim().length < 10) {
-			nextErrors.message = 'Write at least 10 characters describing your project or question.';
-		}
-		errors = nextErrors;
-		return !nextErrors.name && !nextErrors.email && !nextErrors.message;
-	}
+	<p class="lead">
+		I'm open to freelance work, product collaborations, and full-time or remote roles. Email is the
+		fastest way to reach me.
+	</p>
 
-	async function submit(event: SubmitEvent) {
-		event.preventDefault();
-		if (!validate()) {
-			formStatus = 'error';
-			return;
-		}
-		formStatus = 'sending';
-		await new Promise((resolve) => setTimeout(resolve, 600));
-		formStatus = 'success';
-	}
+	<p class="email-row">
+		<a class="email" href="mailto:sajudinmaruf@gmail.com">
+			sajudinmaruf@gmail.com
+			<span aria-hidden="true">↗</span>
+		</a>
+	</p>
 
-	const mailtoHref = $derived(
-		`mailto:sajudinmaruf@gmail.com?subject=${encodeURIComponent(
-			`Project inquiry from ${formData.name || 'Portfolio Visitor'}`
-		)}&body=${encodeURIComponent(`${formData.message}\n\nReply to: ${formData.email}`)}`
-	);
-</script>
-
-<section
-	class="section contact-section scroll-reveal"
-	id="contact"
-	aria-labelledby="contact-heading"
->
-	<div class="section-head">
-		<p class="section-label">[MODULE 05 / DISPATCH &amp; CONTACT DESK]</p>
-		<h2 id="contact-heading">Have a web or mobile project worth building?</h2>
-	</div>
-
-	<div class="contact-workbench">
-		<div class="contact-channels">
-			<p class="contact-lead">
-				Open to freelance commissions, product collaborations, and remote engineering roles. Send a
-				note through the form or reach out directly via email.
-			</p>
-
-			<ul class="channel-list" role="list">
-				<li>
-					<a class="channel-card" href="mailto:sajudinmaruf@gmail.com">
-						<span class="channel-type">Direct Email</span>
-						<span class="channel-val">sajudinmaruf@gmail.com</span>
-					</a>
-				</li>
-				<li>
-					<a
-						class="channel-card"
-						href="https://github.com/Udean777"
-						target="_blank"
-						rel="noopener noreferrer"
-					>
-						<span class="channel-type">GitHub Profile</span>
-						<span class="channel-val">github.com/Udean777 ↗</span>
-					</a>
-				</li>
-				<li>
-					<a
-						class="channel-card"
-						href="https://linkedin.com/in/sajudin"
-						target="_blank"
-						rel="noopener noreferrer"
-					>
-						<span class="channel-type">LinkedIn Network</span>
-						<span class="channel-val">linkedin.com/in/sajudin ↗</span>
-					</a>
-				</li>
-			</ul>
+	<dl class="details">
+		<div>
+			<dt>Phone</dt>
+			<dd><a href="tel:+6285174363671">+62 851-7436-3671</a></dd>
 		</div>
-
-		<div class="form-panel scroll-reveal">
-			{#if formStatus === 'success'}
-				<div class="state-box success-box" role="status" aria-live="polite">
-					<p class="section-label">[DISPATCH_STATUS: READY]</p>
-					<h3>Your inquiry is prepared.</h3>
-					<p>
-						Thank you, <strong>{formData.name}</strong>. You can launch your email client with the
-						pre-filled message below or send another note.
-					</p>
-					<div class="success-actions">
-						<a class="button-ink" href={mailtoHref}>
-							<span>Open in email client</span>
-							<span aria-hidden="true">↗</span>
-						</a>
-						<button
-							type="button"
-							class="reset-btn"
-							onclick={() => {
-								formStatus = 'idle';
-								formData = { name: '', email: '', message: '' };
-								errors = { name: '', email: '', message: '' };
-							}}
-						>
-							Clear and write another note
-						</button>
-					</div>
-				</div>
-			{:else}
-				<form onsubmit={submit} novalidate>
-					{#if formStatus === 'error' && (errors.name || errors.email || errors.message)}
-						<div class="error-banner" role="alert">
-							<strong>Please review the highlighted fields before sending:</strong>
-							<span>Check the required inputs below and submit again.</span>
-						</div>
-					{/if}
-
-					<div class="field-group">
-						<label for="contact-name">Your Name</label>
-						<input
-							id="contact-name"
-							name="name"
-							type="text"
-							autocomplete="name"
-							required
-							placeholder="Your Name"
-							bind:value={formData.name}
-							aria-invalid={errors.name ? 'true' : undefined}
-							aria-describedby={errors.name ? 'contact-name-error' : undefined}
-						/>
-						{#if errors.name}
-							<small id="contact-name-error" role="alert">{errors.name}</small>
-						{/if}
-					</div>
-
-					<div class="field-group">
-						<label for="contact-email">Email Address</label>
-						<input
-							id="contact-email"
-							name="email"
-							type="email"
-							autocomplete="email"
-							required
-							placeholder="email@example.com"
-							bind:value={formData.email}
-							aria-invalid={errors.email ? 'true' : undefined}
-							aria-describedby={errors.email ? 'contact-email-error' : undefined}
-						/>
-						{#if errors.email}
-							<small id="contact-email-error" role="alert">{errors.email}</small>
-						{/if}
-					</div>
-
-					<div class="field-group">
-						<label for="contact-message">Project Context or Message</label>
-						<span id="contact-message-hint" class="field-hint">
-							Include your timeline, platform (Web or Mobile), or question (minimum 10 characters).
-						</span>
-						<textarea
-							id="contact-message"
-							name="message"
-							rows="5"
-							required
-							placeholder="Drop your message here..."
-							bind:value={formData.message}
-							aria-invalid={errors.message ? 'true' : undefined}
-							aria-describedby={errors.message
-								? 'contact-message-hint contact-message-error'
-								: 'contact-message-hint'}
-						></textarea>
-						{#if errors.message}
-							<small id="contact-message-error" role="alert">{errors.message}</small>
-						{/if}
-					</div>
-
-					<div class="form-footer">
-						<button class="button-ink" type="submit" disabled={formStatus === 'sending'}>
-							{formStatus === 'sending' ? 'Preparing inquiry...' : 'Prepare project inquiry'}
-						</button>
-					</div>
-				</form>
-			{/if}
+		<div>
+			<dt>Location</dt>
+			<dd>Deli Serdang, North Sumatra, Indonesia (UTC+7)</dd>
 		</div>
-	</div>
+		<div>
+			<dt>Elsewhere</dt>
+			<dd>
+				<a href="https://github.com/Udean777" target="_blank" rel="noopener noreferrer">GitHub</a>
+				·
+				<a href="https://linkedin.com/in/sajudin" target="_blank" rel="noopener noreferrer"
+					>LinkedIn</a
+				>
+			</dd>
+		</div>
+	</dl>
 </section>
 
 <style>
-	.contact-workbench {
-		display: grid;
-		grid-template-columns: minmax(0, 0.9fr) minmax(18rem, 1.1fr);
-		gap: clamp(var(--space-lg), 5vw, var(--space-2xl));
-		margin-block-start: var(--space-xl);
-		align-items: start;
-	}
-
-	.contact-channels {
-		display: flex;
-		flex-direction: column;
-		gap: var(--space-lg);
-		min-inline-size: 0;
-	}
-
-	.contact-lead {
-		font-size: var(--text-md);
+	.lead {
+		max-inline-size: var(--measure);
 		color: var(--color-ink-2);
-		line-height: 1.65;
-		max-inline-size: 48ch;
 	}
 
-	.channel-list {
-		display: flex;
-		flex-direction: column;
-		gap: var(--space-xs);
-		list-style: none;
-		margin: 0;
-		padding: 0;
+	.email-row {
+		margin-block: var(--space-md);
 	}
 
-	.channel-card {
-		display: flex;
-		justify-content: space-between;
-		align-items: center;
-		flex-wrap: wrap;
-		gap: var(--space-2xs) var(--space-sm);
-		min-block-size: 3.25rem;
-		min-inline-size: 0;
-		padding: var(--space-sm) var(--space-md);
-		border: var(--rule-thin) solid var(--color-rule);
-		border-radius: var(--radius-card);
-		background: var(--color-paper-2);
-		text-decoration: none;
-		translate: 0 0;
-		scale: 1;
-		transition:
-			border-color var(--dur-short) var(--ease-out),
-			background-color var(--dur-short) var(--ease-out),
-			translate var(--dur-short) var(--ease-spring),
-			scale var(--dur-fast) var(--ease-out);
-		@media (prefers-reduced-motion: reduce) {
-			translate: none;
-			scale: none;
-		}
-	}
-
-	.channel-card:hover,
-	.channel-card:focus-visible {
-		border-color: var(--color-accent);
-		background: var(--color-paper-3);
-	}
-
-	@media (hover: hover) and (pointer: fine) {
-		.channel-card:hover {
-			translate: 3px 0;
-		}
-	}
-
-	.channel-card:active {
-		scale: 0.99;
-	}
-
-	.channel-type {
-		font-family: var(--font-mono);
-		font-size: var(--text-xs);
-		text-transform: uppercase;
-		letter-spacing: 0.04em;
-		color: var(--color-ink-3);
-	}
-
-	.channel-val {
-		font-family: var(--font-mono);
-		font-size: var(--text-xs);
-		font-weight: 600;
-		color: var(--color-accent);
-		min-inline-size: 0;
-		overflow-wrap: anywhere;
-	}
-
-	.form-panel {
-		min-inline-size: 0;
-		padding: clamp(var(--space-md), 3.5vw, var(--space-lg));
-		border: var(--rule-thin) solid var(--color-rule);
-		border-radius: var(--radius-card);
-		background: var(--color-paper-2);
-	}
-
-	form {
-		display: flex;
-		flex-direction: column;
-		gap: var(--space-md);
-	}
-
-	.error-banner {
-		display: flex;
-		flex-direction: column;
-		gap: var(--space-3xs);
-		padding: var(--space-sm);
-		border: var(--rule-heavy) solid var(--color-accent);
-		border-radius: var(--radius-control);
-		background: var(--color-paper);
-		font-family: var(--font-mono);
-		font-size: var(--text-xs);
-	}
-
-	.field-group {
-		display: flex;
-		flex-direction: column;
-		gap: var(--space-3xs);
-		min-inline-size: 0;
-	}
-
-	label {
-		font-family: var(--font-mono);
-		font-size: var(--text-xs);
-		font-weight: 600;
-		letter-spacing: 0.04em;
-		text-transform: uppercase;
+	.email {
+		display: inline-flex;
+		align-items: baseline;
+		gap: var(--space-2xs);
+		padding-block: 0.25rem;
 		color: var(--color-ink);
-	}
-
-	.field-hint {
-		font-size: var(--text-xs);
-		color: var(--color-ink-3);
-		line-height: 1.45;
-	}
-
-	/* 1rem (16px) prevents mobile browsers from zooming in on focus */
-	input,
-	textarea {
-		inline-size: 100%;
-		min-block-size: 2.85rem;
-		padding: var(--space-xs) var(--space-sm);
-		border: var(--rule-thin) solid var(--color-rule);
-		border-radius: var(--radius-control);
-		background: var(--color-paper);
-		color: var(--color-ink);
-		font-family: var(--font-body);
-		font-size: 1rem;
-		line-height: 1.5;
-		resize: vertical;
-		transition: border-color var(--dur-short) var(--ease-out);
-	}
-
-	input::placeholder,
-	textarea::placeholder {
-		color: var(--color-ink-3);
-		opacity: 0.85;
-	}
-
-	input:hover,
-	textarea:hover {
-		border-color: var(--color-ink-2);
-	}
-
-	input[aria-invalid='true'],
-	textarea[aria-invalid='true'] {
-		border-width: var(--rule-heavy);
-		border-color: var(--color-accent);
-	}
-
-	small {
-		font-family: var(--font-mono);
-		font-size: var(--text-xs);
-		font-weight: 500;
-		color: var(--color-accent);
-	}
-
-	.form-footer {
-		padding-block-start: var(--space-2xs);
-	}
-
-	.state-box {
-		display: flex;
-		flex-direction: column;
-		gap: var(--space-sm);
-	}
-
-	.state-box h3 {
-		font-size: var(--text-xl);
+		font-family: var(--font-display);
+		font-size: clamp(1.35rem, 1.1rem + 1.2vw, 2rem);
 		font-weight: 700;
+		letter-spacing: -0.02em;
+		text-decoration: underline;
+		text-decoration-color: var(--color-accent);
+		text-decoration-thickness: 1px;
+		text-underline-offset: 0.22em;
+		overflow-wrap: anywhere;
+		transition:
+			color var(--dur-short) var(--ease-out),
+			text-underline-offset var(--dur-short) var(--ease-out);
 	}
 
-	.state-box p {
+	.email span {
+		font-size: var(--text-lg);
+		transition: translate var(--dur-short) var(--ease-out);
+	}
+
+	.email:hover,
+	.email:focus-visible {
+		color: var(--color-accent);
+		text-underline-offset: 0.32em;
+	}
+
+	.email:hover span,
+	.email:focus-visible span {
+		translate: 2px -2px;
+	}
+
+	.details {
+		display: grid;
+		grid-template-columns: minmax(7rem, 0.35fr) minmax(0, 1fr);
+		gap: var(--space-xs) var(--space-md);
+		margin: 0;
+		padding-block-start: var(--space-md);
+		border-block-start: var(--rule-thin) solid var(--color-rule-subtle);
+		max-inline-size: 40rem;
+	}
+
+	.details > div {
+		display: grid;
+		grid-template-columns: subgrid;
+		grid-column: 1 / -1;
+		align-items: baseline;
+	}
+
+	.details dt {
+		color: var(--color-ink-3);
+		font-size: var(--text-sm);
+	}
+
+	.details dd {
+		margin: 0;
 		color: var(--color-ink-2);
+		font-size: var(--text-sm);
 	}
 
-	.success-actions {
-		display: flex;
-		flex-wrap: wrap;
+	.details a {
+		display: inline-flex;
 		align-items: center;
-		gap: var(--space-sm);
-		padding-block-start: var(--space-xs);
-	}
-
-	.reset-btn {
 		min-block-size: 2.75rem;
-		padding: var(--space-xs) var(--space-sm);
-		border: var(--rule-thin) solid var(--color-rule);
-		border-radius: var(--radius-control);
-		background: var(--color-paper);
-		color: var(--color-ink);
-		font-family: var(--font-mono);
-		font-size: var(--text-xs);
-		font-weight: 600;
-		cursor: pointer;
+		margin-block: -0.7rem;
+		color: var(--color-ink-2);
+		text-underline-offset: 0.25em;
+		transition: color var(--dur-short) var(--ease-out);
 	}
 
-	@media (max-width: 56rem) {
-		.contact-workbench {
+	.details a:hover,
+	.details a:focus-visible {
+		color: var(--color-accent);
+	}
+
+	@media (max-width: 34rem) {
+		.details {
 			grid-template-columns: 1fr;
 		}
-	}
-
-	@media (max-width: 28rem) {
-		.form-footer .button-ink {
-			inline-size: 100%;
+		.details > div {
+			grid-template-columns: 1fr;
+			gap: var(--space-3xs);
 		}
 	}
 </style>

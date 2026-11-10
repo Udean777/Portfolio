@@ -1,8 +1,6 @@
 <script lang="ts">
 	import { onMount } from 'svelte';
 	import Nav from '$lib/components/landing/NewspaperNav.svelte';
-	import Hero from '$lib/components/landing/NewspaperHero.svelte';
-	import Stack from '$lib/components/landing/NewspaperStack.svelte';
 	import Projects from '$lib/components/landing/NewspaperProjects.svelte';
 	import Experience from '$lib/components/landing/NewspaperExperience.svelte';
 	import About from '$lib/components/landing/NewspaperAbout.svelte';
@@ -62,21 +60,24 @@
 			height: 1000,
 			caption: meta.profileImageAlt
 		},
-		jobTitle: 'Frontend & Mobile Developer',
-		worksFor: { '@type': 'Organization', name: 'PT Arah Baru Selayar' },
+		jobTitle: 'Fullstack & Mobile Developer',
 		sameAs: ['https://github.com/Udean777', 'https://linkedin.com/in/sajudin'],
 		knowsAbout: [
 			'JavaScript',
 			'TypeScript',
 			'Svelte',
 			'SvelteKit',
-			'Flutter',
 			'React Native',
+			'Flutter',
+			'Kotlin',
+			'Jetpack Compose',
+			'Swift',
+			'Android Development',
 			'Web Development',
 			'Mobile Development'
 		],
 		description:
-			'Frontend & Mobile Developer specializing in JavaScript, TypeScript, SvelteKit, Flutter, and React Native.'
+			'Fullstack & Mobile Developer specializing in SvelteKit, React Native, Flutter, Kotlin, and Swift, open to work.'
 	};
 
 	const profilePageSchema = {
@@ -147,29 +148,52 @@
 	{@html `<script type="application/ld+json">${JSON.stringify(structuredData).replace(/</g, '\\u003c')}</script>`}
 </svelte:head>
 
-<div class="workbench-shell">
-	<a href="#hero-heading" class="skip-link visually-hidden">Skip to main content</a>
-	<Nav />
-	<main id="main-content">
-		<Hero />
-		<div class="workbench-body">
-			<Stack />
-			<Projects />
-			<Experience />
+<div class="page" id="top">
+	<a href="#main-content" class="skip-link">Skip to main content</a>
+	<div class="layout">
+		<Nav />
+		<main id="main-content" tabindex="-1">
 			<About />
+			<Experience />
+			<Projects />
 			<Contact />
-		</div>
-	</main>
-	<Footer />
+			<Footer />
+		</main>
+	</div>
 </div>
 
 <style>
-	.workbench-shell {
-		max-width: 1440px;
-		margin-inline: auto;
-		background: var(--color-paper);
+	.page {
+		max-inline-size: 1240px;
 		min-block-size: 100dvh;
+		margin-inline: auto;
+		padding-inline: clamp(1.25rem, 4vw, 3rem);
+		background: var(--color-paper);
 		color: var(--color-ink);
-		border-inline: var(--rule-thin) solid var(--color-rule);
+	}
+
+	.layout {
+		display: grid;
+		grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.4fr);
+		gap: clamp(2rem, 5vw, 5rem);
+		align-items: start;
+	}
+
+	main {
+		min-inline-size: 0;
+		padding-block: clamp(2.5rem, 8vh, 4.5rem);
+	}
+
+	@media (max-width: 64rem) {
+		.layout {
+			grid-template-columns: 1fr;
+			gap: 0;
+			max-inline-size: 46rem;
+			margin-inline: auto;
+		}
+
+		main {
+			padding-block: var(--space-lg) var(--space-lg);
+		}
 	}
 </style>

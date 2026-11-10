@@ -2,18 +2,23 @@ import type { RequestHandler } from '@sveltejs/kit';
 
 const SITE_URL = 'https://sajudin.my.id';
 
-const LAST_MODIFIED = '2026-09-14';
+const LAST_MODIFIED = '2026-11-10';
 
 const pageImages = [
 	{
 		loc: `${SITE_URL}/images/sajudin-2.webp`,
 		title: "Sajudin Ma'ruf profile photo",
-		caption: "Sajudin Ma'ruf, Frontend and Mobile Developer."
+		caption: "Sajudin Ma'ruf, Fullstack and Mobile Developer."
 	},
 	{
 		loc: `${SITE_URL}/images/vivnio.webp`,
 		title: 'Vivnio.com project',
 		caption: 'A SvelteKit digital invitation platform.'
+	},
+	{
+		loc: `${SITE_URL}/images/harmonotch.webp`,
+		title: 'Harmonotch project',
+		caption: 'A macOS notch companion built with Swift, SwiftUI, and AppKit.'
 	},
 	{
 		loc: `${SITE_URL}/images/bareuang.webp`,
@@ -23,7 +28,8 @@ const pageImages = [
 	{
 		loc: `${SITE_URL}/images/taraya.webp`,
 		title: 'Taraya project',
-		caption: 'A personal self-reflection and exploration app combining tarot, astrology, numerology, and AI chat.'
+		caption:
+			'A personal self-reflection and exploration app combining tarot, astrology, numerology, and AI chat.'
 	},
 	{
 		loc: `${SITE_URL}/images/fun-english.webp`,
@@ -46,7 +52,8 @@ function escapeXml(value: string) {
 	return value.replace(
 		/[<>&'\"]/g,
 		(character) =>
-			({ '<': '&lt;', '>': '&gt;', '&': '&amp;', "'": '&apos;', '"': '&quot;' })[character] ?? character
+			({ '<': '&lt;', '>': '&gt;', '&': '&amp;', "'": '&apos;', '"': '&quot;' })[character] ??
+			character
 	);
 }
 

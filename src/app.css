@@ -10,7 +10,7 @@ body {
 
 html {
 	scroll-behavior: smooth;
-	scroll-padding-top: 4.75rem;
+	scroll-padding-top: 1.5rem;
 }
 
 body {
@@ -71,6 +71,15 @@ body {
 	text-decoration: none;
 	border: var(--rule-heavy) solid var(--color-accent);
 	border-radius: var(--radius-control);
+	translate: 0 calc(-100% - var(--space-lg));
+	transition: translate var(--dur-short) var(--ease-out);
+	@media (prefers-reduced-motion: reduce) {
+		transition: none;
+	}
+}
+
+.skip-link:focus-visible {
+	translate: 0 0;
 }
 
 .section-head {
@@ -204,6 +213,24 @@ body {
 .button-ink:active:not(:disabled) {
 	translate: 0 1px;
 	scale: 0.985;
+}
+
+.content-section {
+	padding-block: clamp(2.5rem, 6vh, 4.5rem);
+	border-block-start: var(--rule-thin) solid var(--color-rule-subtle);
+}
+
+.content-section:first-of-type {
+	padding-block-start: 0;
+	border-block-start: 0;
+}
+
+.content-section > h2 {
+	margin-block-end: var(--space-md);
+	font-family: var(--font-display);
+	font-size: var(--text-lg);
+	font-weight: 700;
+	letter-spacing: -0.015em;
 }
 
 .workbench-body {

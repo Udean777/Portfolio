@@ -10,8 +10,7 @@
 
 	function prefersReducedMotion(): boolean {
 		return (
-			typeof window !== 'undefined' &&
-			window.matchMedia('(prefers-reduced-motion: reduce)').matches
+			typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches
 		);
 	}
 
@@ -57,23 +56,21 @@
 <section class="hero-workbench" id="hero" aria-labelledby="hero-heading">
 	<div class="hero-spec-bar">
 		<span>[MODULE 00 / OVERVIEW]</span>
-		<span>ROLE: FRONTEND &amp; MOBILE DEVELOPER · PT ARAH BARU SELAYAR</span>
+		<span>ROLE: FULLSTACK &amp; MOBILE DEVELOPER · OPEN TO WORK</span>
 	</div>
 
 	<div class="hero-canvas">
 		<div class="hero-primary">
-			<h1 id="hero-heading" tabindex="-1">
-				Building responsive web platforms and mobile apps for everyday use.
-			</h1>
+			<h1 id="hero-heading" tabindex="-1">Web platforms and mobile apps for everyday use.</h1>
 			<p class="hero-lead">
-				I am Sajudin Ma'ruf, a Frontend and Mobile Developer based in Deli Serdang, Indonesia. I
-				translate product requirements into reliable SvelteKit web applications, local-first browser
-				tools, and cross-platform mobile releases on Google Play.
+				I'm Sajudin Ma'ruf, a fullstack and mobile developer with 3 years of experience, based in
+				Deli Serdang, Indonesia. I build SvelteKit web platforms, local-first browser tools, mobile
+				apps with React Native, Flutter, and Kotlin, and macOS apps in Swift.
 			</p>
 
 			<div class="hero-actions">
 				<a class="button-ink" href="#projects">
-					<span>Inspect 6 shipped projects</span>
+					<span>Inspect 7 shipped projects</span>
 					<span aria-hidden="true">↓</span>
 				</a>
 				<a class="text-link" href="#contact">Open contact desk</a>
@@ -81,16 +78,16 @@
 
 			<dl class="spec-readout" aria-label="Core engineering domains">
 				<div class="spec-cell">
-					<dt>Web Architecture</dt>
+					<dt>Web Stack</dt>
 					<dd>SvelteKit, TypeScript, Tailwind CSS, WebAssembly</dd>
 				</div>
 				<div class="spec-cell">
-					<dt>Mobile Runtime</dt>
-					<dd>Flutter, Dart, React Native, Kotlin, Jetpack Compose</dd>
+					<dt>Mobile &amp; Desktop Stack</dt>
+					<dd>React Native, Flutter, Kotlin &amp; Jetpack Compose, Swift</dd>
 				</div>
 				<div class="spec-cell">
-					<dt>Current Focus</dt>
-					<dd>Production UI systems &amp; Clean Architecture mobile apps</dd>
+					<dt>Availability</dt>
+					<dd>Open to work · freelance, contract, or full-time roles</dd>
 				</div>
 			</dl>
 		</div>
@@ -115,7 +112,7 @@
 			<figure class="portrait-frame">
 				<img
 					src="/images/sajudin-2.webp"
-					alt="Sajudin Ma'ruf, Frontend and Mobile Developer"
+					alt="Sajudin Ma'ruf, Fullstack and Mobile Developer"
 					width="750"
 					height="1000"
 					fetchpriority="high"
