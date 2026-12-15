@@ -1,32 +1,25 @@
 <script lang="ts">
 	const experiences = [
 		{
-			company: 'Vivnio',
+			company: 'PT Arah Baru Selayar',
 			role: 'Fullstack Developer',
-			period: 'Nov 2023 to Nov 2026',
-			scope: 'Full-time · 3 yrs 1 mo · SvelteKit · Responsive Design · Digital Invitations',
-			body: 'Designed and built the website and digital invitations with a responsive layout.'
+			period: 'Jun 2024 – Nov 2026',
+			scope: 'SvelteKit · Flutter · Riverpod · SaaS · Landing Pages',
+			body: 'Built and maintained SaaS web and mobile applications, created digital invitation template designs and landing page implementations, and developed an astrology/zodiac app using Flutter and Riverpod.'
 		},
 		{
-			company: 'KitaKale.ID',
-			role: 'Mobile Developer',
-			period: 'Oct 2023 to Aug 2025',
-			scope: 'React Native · Flutter · Native Modules',
-			body: 'Built and maintained React Native and Flutter apps, handling navigation, state management, native modules, and stable releases.'
+			company: 'PT. KitaKale.id',
+			role: 'Freelance Mobile Developer',
+			period: 'Oct 2023 – Aug 2025',
+			scope: 'React Native · Expo · Android & iOS · POS',
+			body: 'Engineered two cross-platform Point of Sale (POS) apps from scratch with React Native and Expo for Android and iOS, covering real-time inventory management, checkout workflows, daily sales reporting, and reusable UI/state architecture.'
 		},
 		{
-			company: 'KitaKale.ID',
-			role: 'Teach Lead',
-			period: 'Sep 2023 to Jun 2024',
-			scope: 'Mentoring · Mobile Development',
-			body: 'Mentored the mobile development team.'
-		},
-		{
-			company: 'KitaKale.ID',
-			role: 'Web Content Writer',
-			period: 'Jan 2023 to Jun 2024',
-			scope: 'HTML Structure · JavaScript Documentation',
-			body: 'Wrote technical and web content, explaining HTML structure and core JavaScript concepts clearly.'
+			company: 'PT. KitaKale.id',
+			role: 'Freelance Curriculum Creator',
+			period: 'Jan 2023 – Jun 2024',
+			scope: 'HTML · CSS · JavaScript · Node.js · Technical Writing',
+			body: 'Authored and maintained core web development courses covering HTML, CSS, JavaScript, and Node.js with the content team, creating hands-on coding challenges, practical projects, and beginner-friendly technical tutorials.'
 		}
 	];
 </script>
@@ -77,8 +70,9 @@
 	}
 
 	.entry h3 {
+		font-family: var(--font-body);
 		font-size: var(--text-md);
-		font-weight: 700;
+		font-weight: 600;
 		line-height: 1.3;
 	}
 

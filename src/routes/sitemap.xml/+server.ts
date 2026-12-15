@@ -16,6 +16,11 @@ const pageImages = [
 		caption: 'A SvelteKit digital invitation platform.'
 	},
 	{
+		loc: `${SITE_URL}/images/sendrift.webp`,
+		title: 'Sendrift project',
+		caption: 'A cross-platform peer-to-peer app for sharing files, notes, and links.'
+	},
+	{
 		loc: `${SITE_URL}/images/harmonotch.webp`,
 		title: 'Harmonotch project',
 		caption: 'A macOS notch companion built with Swift, SwiftUI, and AppKit.'

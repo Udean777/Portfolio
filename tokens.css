@@ -1,27 +1,27 @@
 :root {
-	--paper-light: #f2f4f3;
-	--paper-dark: #0b1110;
-	--paper-2-light: #e6eae8;
-	--paper-2-dark: #121b19;
-	--paper-3-light: #dae0dd;
-	--paper-3-dark: #1a2623;
+	--paper-light: #fafafa;
+	--paper-dark: #0a0a0a;
+	--paper-2-light: #f2f3f5;
+	--paper-2-dark: #141416;
+	--paper-3-light: #e6e8ec;
+	--paper-3-dark: #1e1f22;
 
-	--ink-light: #111615;
-	--ink-dark: #ecf2f0;
-	--ink-2-light: #3a4542;
-	--ink-2-dark: #b5c4bf;
-	--ink-3-light: #4c5955;
-	--ink-3-dark: #8fa39c;
+	--ink-light: #111315;
+	--ink-dark: #ededef;
+	--ink-2-light: #444950;
+	--ink-2-dark: #a6abb4;
+	--ink-3-light: #646b73;
+	--ink-3-dark: #7c828c;
 
-	--rule-light: #6c7a75;
-	--rule-dark: #637972;
-	--rule-subtle-light: #c5cecb;
-	--rule-subtle-dark: #23332f;
+	--rule-light: #cfd4dc;
+	--rule-dark: #2c2f36;
+	--rule-subtle-light: #e5e7eb;
+	--rule-subtle-dark: #1f2126;
 
-	--accent-light: #0d6852;
-	--accent-dark: #34d399;
-	--accent-ink-light: #f2f4f3;
-	--accent-ink-dark: #0b1110;
+	--accent-light: #0f766e;
+	--accent-dark: #2dd4bf;
+	--accent-ink-light: #ffffff;
+	--accent-ink-dark: #071715;
 
 	--color-paper: var(--paper-light);
 	--color-paper-2: var(--paper-2-light);
@@ -73,8 +73,8 @@
 		color-scheme: light;
 	}
 
-	--font-display: 'Bricolage Grotesque', system-ui, -apple-system, sans-serif;
-	--font-body: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+	--font-display: 'Gloock', Georgia, serif;
+	--font-body: 'Instrument Sans', system-ui, -apple-system, sans-serif;
 	--font-mono: 'JetBrains Mono', ui-monospace, monospace;
 
 	--space-3xs: 0.25rem;

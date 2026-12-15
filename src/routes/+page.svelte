@@ -56,28 +56,32 @@
 			'@id': primaryImageId,
 			url: meta.profileImage,
 			contentUrl: meta.profileImage,
-			width: 750,
-			height: 1000,
+			width: 512,
+			height: 512,
 			caption: meta.profileImageAlt
 		},
-		jobTitle: 'Fullstack & Mobile Developer',
+		jobTitle: 'Fullstack Developer',
 		sameAs: ['https://github.com/Udean777', 'https://linkedin.com/in/sajudin'],
 		knowsAbout: [
 			'JavaScript',
 			'TypeScript',
+			'Node.js',
 			'Svelte',
 			'SvelteKit',
+			'React.js',
 			'React Native',
 			'Flutter',
+			'Riverpod',
 			'Kotlin',
 			'Jetpack Compose',
 			'Swift',
 			'Android Development',
+			'macOS Development',
 			'Web Development',
 			'Mobile Development'
 		],
 		description:
-			'Fullstack & Mobile Developer specializing in SvelteKit, React Native, Flutter, Kotlin, and Swift, open to work.'
+			'Fullstack Developer with 5 years of combined experience specializing in Flutter, SvelteKit, React Native, native Android (Kotlin, Jetpack Compose), and macOS (Swift).'
 	};
 
 	const profilePageSchema = {
@@ -121,7 +125,7 @@
 	<link
 		rel="preload"
 		as="image"
-		href="/images/sajudin-2.webp"
+		href="/images/sajudin-avatar.webp"
 		fetchpriority="high"
 		type="image/webp"
 	/>
@@ -153,9 +157,9 @@
 	<div class="layout">
 		<Nav />
 		<main id="main-content" tabindex="-1">
-			<About />
-			<Experience />
 			<Projects />
+			<Experience />
+			<About />
 			<Contact />
 			<Footer />
 		</main>
@@ -164,36 +168,16 @@
 
 <style>
 	.page {
-		max-inline-size: 1240px;
+		max-inline-size: 920px;
 		min-block-size: 100dvh;
 		margin-inline: auto;
-		padding-inline: clamp(1.25rem, 4vw, 3rem);
+		padding-inline: clamp(1.25rem, 4vw, 2.5rem);
 		background: var(--color-paper);
 		color: var(--color-ink);
 	}
 
-	.layout {
-		display: grid;
-		grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.4fr);
-		gap: clamp(2rem, 5vw, 5rem);
-		align-items: start;
-	}
-
 	main {
 		min-inline-size: 0;
-		padding-block: clamp(2.5rem, 8vh, 4.5rem);
-	}
-
-	@media (max-width: 64rem) {
-		.layout {
-			grid-template-columns: 1fr;
-			gap: 0;
-			max-inline-size: 46rem;
-			margin-inline: auto;
-		}
-
-		main {
-			padding-block: var(--space-lg) var(--space-lg);
-		}
+		padding-block: var(--space-lg);
 	}
 </style>

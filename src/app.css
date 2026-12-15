@@ -10,7 +10,13 @@ body {
 
 html {
 	scroll-behavior: smooth;
-	scroll-padding-top: 1.5rem;
+	scroll-padding-top: 5.5rem;
+}
+
+@media (max-width: 48rem) {
+	html {
+		scroll-padding-top: 6.5rem;
+	}
 }
 
 body {
@@ -216,7 +222,7 @@ body {
 }
 
 .content-section {
-	padding-block: clamp(2.5rem, 6vh, 4.5rem);
+	padding-block: clamp(2.5rem, 5.5vh, 4rem);
 	border-block-start: var(--rule-thin) solid var(--color-rule-subtle);
 }
 
@@ -228,8 +234,9 @@ body {
 .content-section > h2 {
 	margin-block-end: var(--space-md);
 	font-family: var(--font-display);
-	font-size: var(--text-lg);
-	font-weight: 700;
+	font-size: var(--text-xl);
+	font-weight: 400;
+	line-height: 1.15;
 	letter-spacing: -0.015em;
 }
 
