@@ -6,19 +6,19 @@
 			name: 'All',
 			category: 'All Domains',
 			count: 6,
-			projects: 'Vivnio.com, Taraya, Bareuang, Fun English, Keycoach, Henka Convert'
+			projects: 'Vivnio.com, Taraya, Bareuang, Fun English, Keycoach, Kovert'
 		},
 		{
 			name: 'SvelteKit',
 			category: 'Web Framework',
 			count: 3,
-			projects: 'Vivnio.com, Keycoach, Henka Convert'
+			projects: 'Vivnio.com, Keycoach, Kovert'
 		},
 		{
 			name: 'TypeScript',
 			category: 'Language',
 			count: 4,
-			projects: 'Vivnio.com, Fun English, Keycoach, Henka Convert'
+			projects: 'Vivnio.com, Fun English, Keycoach, Kovert'
 		},
 		{
 			name: 'Flutter',
@@ -54,7 +54,7 @@
 			name: 'WebAssembly',
 			category: 'Browser Compute',
 			count: 1,
-			projects: 'Henka Convert'
+			projects: 'Kovert'
 		},
 		{
 			name: 'PostgreSQL',

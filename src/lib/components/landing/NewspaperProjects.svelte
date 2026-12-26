@@ -28,9 +28,9 @@
 			categories: ['web', 'mobile', 'desktop'],
 			featured: true,
 			summary:
-				'Sends files, notes, and links directly between phones, computers, and browsers over local discovery or private invites—no account required.',
-			image: '/images/sendrift.webp',
-			imageAlt: 'Sendrift app icon',
+				'Share files, photos, notes, and links between Android, desktop, and browsers over the local network or with encrypted private invitations. Every transfer needs recipient approval; no account or cloud file storage is required.',
+			image: '/images/sendrift-icon.png',
+			imageAlt: 'Sendrift app logo',
 			url: 'https://sendrift.pages.dev',
 			label: 'Website',
 			repo: 'https://github.com/Udean777/Sendrift',
@@ -71,14 +71,14 @@
 		},
 		{
 			id: 'henka-convert',
-			name: 'Henka Convert',
+			name: 'Kovert',
 			type: 'Web · Local-first file conversion',
 			categories: ['web'],
 			summary:
-				'On-device browser workspace for converting images, PDFs, documents, audio, and video using Web Workers and WebAssembly.',
-			image: '/images/henka-convert.webp',
-			imageAlt: 'Henka Convert local-first browser file converter workspace',
-			url: 'https://henka-convert.vercel.app/',
+				'A browser-based file lab for images, PDFs, documents, data tables, audio, and video. Conversion runs locally with browser workers and WebAssembly, so selected files stay on your device.',
+			image: '/images/kovert-icon.webp',
+			imageAlt: 'Kovert app logo',
+			url: 'https://kovert.pages.dev/',
 			label: 'Live app',
 			repo: 'https://github.com/Udean777/henka-convert',
 			tags: ['SvelteKit', 'TypeScript', 'WebAssembly']

@@ -16,9 +16,9 @@ const pageImages = [
 		caption: 'A SvelteKit digital invitation platform.'
 	},
 	{
-		loc: `${SITE_URL}/images/sendrift.webp`,
+		loc: `${SITE_URL}/images/sendrift-icon.png`,
 		title: 'Sendrift project',
-		caption: 'A cross-platform peer-to-peer app for sharing files, notes, and links.'
+		caption: 'Sendrift shares files, photos, notes, and links between nearby and privately paired devices with recipient approval.'
 	},
 	{
 		loc: `${SITE_URL}/images/harmonotch.webp`,
@@ -47,9 +47,9 @@ const pageImages = [
 		caption: 'A touch typing coach for deliberate practice.'
 	},
 	{
-		loc: `${SITE_URL}/images/henka-convert.webp`,
-		title: 'Henka Convert project',
-		caption: 'A local-first media, document, and data converter.'
+		loc: `${SITE_URL}/images/kovert-icon.webp`,
+		title: 'Kovert project',
+		caption: 'A browser-based file converter for images, PDFs, documents, tables, audio, and video. Files are processed locally.'
 	}
 ];
 
