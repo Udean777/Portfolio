@@ -16,7 +16,7 @@ const pageImages = [
 		caption: 'A SvelteKit digital invitation platform.'
 	},
 	{
-		loc: `${SITE_URL}/images/sendrift-icon.png`,
+		loc: `${SITE_URL}/images/sendrift-icon.webp`,
 		title: 'Sendrift project',
 		caption: 'Sendrift shares files, photos, notes, and links between nearby and privately paired devices with recipient approval.'
 	},

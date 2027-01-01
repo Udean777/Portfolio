@@ -65,8 +65,8 @@
 
 	<div class="prose">
 		<p>
-			Fullstack Developer with 5 years of combined industry experience—3 years specializing in
-			Flutter and SvelteKit, and 2 years as a freelance React Native Mobile Developer.
+			Fullstack Developer with 3 years of industry experience across Flutter, SvelteKit, and freelance
+			React Native mobile development.
 		</p>
 		<p>
 			Committed to building seamless, user-centric applications across mobile, desktop, and web

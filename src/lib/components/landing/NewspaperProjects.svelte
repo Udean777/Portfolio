@@ -29,7 +29,7 @@
 			featured: true,
 			summary:
 				'Share files, photos, notes, and links between Android, desktop, and browsers over the local network or with encrypted private invitations. Every transfer needs recipient approval; no account or cloud file storage is required.',
-			image: '/images/sendrift-icon.png',
+			image: '/images/sendrift-icon.webp',
 			imageAlt: 'Sendrift app logo',
 			url: 'https://sendrift.pages.dev',
 			label: 'Website',

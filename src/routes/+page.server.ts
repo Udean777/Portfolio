@@ -1,7 +1,7 @@
 import type { PageServerLoad } from './$types';
 
 const SITE_URL = 'https://sajudin.my.id';
-const OG_IMAGE = `${SITE_URL}/images/og-image.jpg`;
+const OG_IMAGE = `${SITE_URL}/images/og-image-dossier-dark.webp`;
 const PROFILE_IMAGE = `${SITE_URL}/images/sajudin-avatar.webp`;
 
 export const load: PageServerLoad = async () => {
@@ -9,9 +9,9 @@ export const load: PageServerLoad = async () => {
 		meta: {
 			title: "Sajudin Ma'ruf | Fullstack & Mobile Developer",
 			description:
-				"Sajudin Ma'ruf is a Fullstack Developer with 5 years of combined experience in Flutter, SvelteKit, React Native, Kotlin, Jetpack Compose, and Swift. Open to work.",
+				"Sajudin Ma'ruf is a Fullstack Developer with 3 years of experience in Flutter, SvelteKit, React Native, Kotlin, Jetpack Compose, and Swift. Open to work.",
 			socialDescription:
-				"Fullstack Developer with 5 years of combined experience across web, mobile, and macOS—specializing in Flutter, SvelteKit, React Native, Kotlin, and Swift.",
+				"Fullstack Developer with 3 years of experience across web, mobile, and macOS—specializing in Flutter, SvelteKit, React Native, Kotlin, and Swift.",
 			url: `${SITE_URL}/`,
 			imageAlt: "Sajudin Ma'ruf, Fullstack and Mobile Developer",
 			imageWidth: '1200',

@@ -81,7 +81,7 @@
 			'Mobile Development'
 		],
 		description:
-			'Fullstack Developer with 5 years of combined experience specializing in Flutter, SvelteKit, React Native, native Android (Kotlin, Jetpack Compose), and macOS (Swift).'
+			'Fullstack Developer with 3 years of experience specializing in Flutter, SvelteKit, React Native, native Android (Kotlin, Jetpack Compose), and macOS (Swift).'
 	};
 
 	const profilePageSchema = {
@@ -135,7 +135,7 @@
 	<meta property="og:description" content={meta.socialDescription} />
 	<meta property="og:image" content={meta.ogImage} />
 	<meta property="og:image:secure_url" content={meta.ogImage} />
-	<meta property="og:image:type" content="image/jpeg" />
+	<meta property="og:image:type" content="image/webp" />
 	<meta property="og:image:width" content={meta.imageWidth} />
 	<meta property="og:image:height" content={meta.imageHeight} />
 	<meta property="og:image:alt" content={meta.imageAlt} />

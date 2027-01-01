@@ -162,7 +162,7 @@
 	<div class="intro-pattern" aria-hidden="true"></div>
 	<p class="eyebrow">
 		<span class="status-dot" aria-hidden="true"></span>
-		<span>Fullstack Developer · 5 yrs combined experience · Open to work</span>
+		<span>Fullstack Developer · 3 yrs experience · Open to work</span>
 	</p>
 	<h1>Sajudin Ma'ruf</h1>
 	<p class="bio">
