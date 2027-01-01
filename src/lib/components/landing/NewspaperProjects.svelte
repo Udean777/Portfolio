@@ -45,7 +45,6 @@
 			name: 'Vivnio.com',
 			type: 'Web · Digital invitations',
 			categories: ['web'],
-			featured: true,
 			summary:
 				'Digital invitation platform with real-time modal editing, multi-domain reseller routing, payment integration, and responsive templates.',
 			image: '/images/vivnio.webp',
@@ -59,7 +58,6 @@
 			name: 'Harmonotch',
 			type: 'Desktop · macOS notch companion',
 			categories: ['desktop'],
-			featured: true,
 			summary:
 				'Turns the MacBook notch into a local-only control surface for prayer schedules, battery telemetry, synced lyrics, and AI CLI quotas.',
 			image: '/images/harmonotch.webp',
@@ -74,6 +72,7 @@
 			name: 'Kovert',
 			type: 'Web · Local-first file conversion',
 			categories: ['web'],
+			featured: true,
 			summary:
 				'A browser-based file lab for images, PDFs, documents, data tables, audio, and video. Conversion runs locally with browser workers and WebAssembly, so selected files stay on your device.',
 			image: '/images/kovert-icon.webp',
@@ -194,7 +193,7 @@
 	<div class="selected-block">
 		<div class="block-head">
 			<h2 id="selected-heading">Selected Work</h2>
-			<p class="block-note">Current focus &amp; flagship builds</p>
+			<p class="block-note">Current focus: Sendrift &amp; Kovert</p>
 		</div>
 
 		<article class="spotlight" id="project-sendrift">
@@ -516,7 +515,7 @@
 
 	.secondary-grid {
 		display: grid;
-		grid-template-columns: repeat(2, minmax(0, 1fr));
+		grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
 		gap: var(--space-sm);
 	}
 
