@@ -1,11 +1,15 @@
 <script lang="ts">
 	import { onMount } from 'svelte';
-	import Nav from '$lib/components/landing/NewspaperNav.svelte';
-	import Projects from '$lib/components/landing/NewspaperProjects.svelte';
-	import Experience from '$lib/components/landing/NewspaperExperience.svelte';
-	import About from '$lib/components/landing/NewspaperAbout.svelte';
-	import Contact from '$lib/components/landing/NewspaperContact.svelte';
-	import Footer from '$lib/components/landing/NewspaperFooter.svelte';
+	import type { Project } from '$lib/data/portfolio';
+	import Header from '$lib/components/netra/Header.svelte';
+	import Hero from '$lib/components/netra/Hero.svelte';
+	import Projects from '$lib/components/netra/Projects.svelte';
+	import Experience from '$lib/components/netra/Experience.svelte';
+	import About from '$lib/components/netra/About.svelte';
+	import Contact from '$lib/components/netra/Contact.svelte';
+	import Footer from '$lib/components/netra/Footer.svelte';
+	import ProjectDrawer from '$lib/components/ui/ProjectDrawer.svelte';
+	import NetraToast from '$lib/components/ui/NetraToast.svelte';
 
 	let { data } = $props();
 	const { meta } = data;
@@ -13,6 +17,8 @@
 	const websiteId = `${meta.url}#website`;
 	const profilePageId = `${meta.url}#profile`;
 	const primaryImageId = `${meta.url}#primaryimage`;
+
+	let inspectedProject = $state<Project | null>(null);
 
 	onMount(() => {
 		if (
@@ -34,7 +40,7 @@
 					}
 				}
 			},
-			{ threshold: 0.12, rootMargin: '0px 0px -6% 0px' }
+			{ threshold: 0.1, rootMargin: '0px 0px -4% 0px' }
 		);
 
 		targets.forEach((el) => {
@@ -152,32 +158,45 @@
 	{@html `<script type="application/ld+json">${JSON.stringify(structuredData).replace(/</g, '\\u003c')}</script>`}
 </svelte:head>
 
-<div class="page" id="top">
+<div class="shell" id="top">
 	<a href="#main-content" class="skip-link">Skip to main content</a>
-	<div class="layout">
-		<Nav />
-		<main id="main-content" tabindex="-1">
-			<Projects />
-			<Experience />
-			<About />
-			<Contact />
-			<Footer />
-		</main>
-	</div>
+	<Header />
+
+	<main id="main-content" class="page-frame" tabindex="-1">
+		<Hero />
+		<Projects oninspect={(project) => (inspectedProject = project)} />
+		<Experience />
+		<About />
+		<Contact />
+	</main>
+
+	<Footer />
+	<ProjectDrawer project={inspectedProject} onclose={() => (inspectedProject = null)} />
+	<NetraToast />
 </div>
 
 <style>
-	.page {
-		max-inline-size: 920px;
+	.shell {
 		min-block-size: 100dvh;
-		margin-inline: auto;
-		padding-inline: clamp(1.25rem, 4vw, 2.5rem);
-		background: var(--color-paper);
-		color: var(--color-ink);
+		display: flex;
+		flex-direction: column;
+		background: var(--surface-canvas);
+		color: var(--ink-primary);
 	}
 
-	main {
+	/* Netra-inspired framed canvas with crisp vertical structural rails on wide screens */
+	.page-frame {
+		inline-size: 100%;
+		max-inline-size: 1120px;
+		margin-inline: auto;
+		padding-inline: clamp(1rem, 3vw, 2rem);
+		flex: 1;
 		min-inline-size: 0;
-		padding-block: var(--space-lg);
+	}
+
+	@media (min-width: 74rem) {
+		.page-frame {
+			border-inline: 1px solid var(--border-subtle);
+		}
 	}
 </style>

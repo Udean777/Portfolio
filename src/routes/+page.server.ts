@@ -11,7 +11,7 @@ export const load: PageServerLoad = async () => {
 			description:
 				"Sajudin Ma'ruf is a Fullstack Developer with 3 years of experience in Flutter, SvelteKit, React Native, Kotlin, Jetpack Compose, and Swift. Open to work.",
 			socialDescription:
-				"Fullstack Developer with 3 years of experience across web, mobile, and macOS—specializing in Flutter, SvelteKit, React Native, Kotlin, and Swift.",
+				'Fullstack Developer with 3 years of experience across web, mobile, and macOS, specializing in Flutter, SvelteKit, React Native, Kotlin, and Swift.',
 			url: `${SITE_URL}/`,
 			imageAlt: "Sajudin Ma'ruf, Fullstack and Mobile Developer",
 			imageWidth: '1200',
